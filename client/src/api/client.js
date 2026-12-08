@@ -12,6 +12,8 @@ export function setStoredToken(token) {
   }
 }
 
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
 export async function apiRequest(path, { method = 'GET', body, token } = {}) {
   const authToken = token ?? getStoredToken();
   const headers = { 'Content-Type': 'application/json' };
@@ -19,7 +21,7 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
     headers.Authorization = `Bearer ${authToken}`;
   }
 
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}/api${path}`, {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
