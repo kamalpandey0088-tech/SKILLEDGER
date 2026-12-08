@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+client/dist/
+
+# Environment variables
+.env
+.env.*
+
+# Runtime local JSON store
+server/data/store.json
+
+# OS & editor files
+.DS_Store
+*.log
